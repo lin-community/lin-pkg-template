@@ -1,0 +1,9 @@
+[package]
+name = "my_pkg"
+version = "0.1.0"
+entry = "src"
+description = "Template repository for creating and publishing a Lin community package."
+description_zh = "用于创建与发布 Lin 社区包的官方模板仓库。"
+license = "Apache-2.0"
+
+[dependencies]

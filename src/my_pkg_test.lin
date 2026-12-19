@@ -1,0 +1,15 @@
+@file:When(BuildTarget.IS_TEST)
+
+import std.testing
+
+@Test
+fun TestGreet(t: ^testing.Test) {
+	t.Equal(Greet("Lin"), "Hello, Lin!")
+	t.Equal(Greet(""), "Hello, Lin!")
+}
+
+@Test
+fun TestAdd(t: ^testing.Test) {
+	t.Equal(Add(2, 3), 5)
+	t.Equal(Add(-1, 1), 0)
+}

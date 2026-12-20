@@ -14,7 +14,7 @@ Official GitHub template repository for creating and publishing a [Lin](https://
 
 1. Click **Use this template** on GitHub (or clone this repository) to create your new package repository.
 2. Rename the package:
-   - Edit `lin.toml`: update `name`, `description` (single line, ≤160 chars), `description_zh` (single line, ≤80 chars), `version`, and `license`.
+   - Edit `lin.toml`: update `name`, `description` (single line, ≤500 chars), `description_zh` (single line, ≤500 chars), `version`, and `license`. The template already sets `lin = ">=0.18.0"` as the minimum toolchain version; adjust it only if your package needs a different minimum.
    - Rename `src/my_pkg.lin` and `src/my_pkg_test.lin` to match your package name (for example, `src/foo.lin` and `src/foo_test.lin`), and implement your library API and tests.
    - Replace this `README.md` with your package documentation and usage examples.
 3. Run local checks:
@@ -61,7 +61,7 @@ lin test                     # Run unit tests
 
 1. 在 GitHub 上点击 **Use this template**（或克隆本仓库）创建你的新包仓库。
 2. 重命名包：
-   - 修改 `lin.toml`：更新 `name`、`description`（单行，≤160 字符）、`description_zh`（单行，≤80 字符）、`version` 与 `license`。
+   - 修改 `lin.toml`：更新 `name`、`description`（单行，≤500 字符）、`description_zh`（单行，≤500 字符）、`version` 与 `license`。模板已预置 `lin = ">=0.18.0"` 作为最低工具链版本，仅在需要其他最低版本时调整。
    - 将 `src/my_pkg.lin` 与 `src/my_pkg_test.lin` 重命名为你的包名（例如 `src/foo.lin` 与 `src/foo_test.lin`），编写库代码与单元测试。
    - 将本 `README.md` 替换为你的包文档与使用示例。
 3. 本地格式化、检查与测试：

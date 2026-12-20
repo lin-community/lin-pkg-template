@@ -1,7 +1,7 @@
 [package]
 name = "my_pkg"
 version = "0.1.0"
-# lin = ">=0.18.0" # Optional: pin minimum or required Lin toolchain version
+lin = ">=0.18.0"
 entry = "src"
 description = "Template repository for creating and publishing a Lin community package."
 description_zh = "用于创建与发布 Lin 社区包的官方模板仓库。"

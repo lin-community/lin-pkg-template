@@ -30,7 +30,7 @@ lin test                     # Run unit tests
 
 ```text
 .
-├── .github/workflows/ci.yml # CI: install latest Lin, fmt/check/test
+├── .github/workflows/ci.yml # CI: Lin 0.20.0, fmt/check/test on Ubuntu & Windows
 ├── .gitattributes           # Enforce LF line endings
 ├── .gitignore               # Ignore .lin/ and build artifacts
 ├── LICENSE                  # Apache-2.0
@@ -40,6 +40,8 @@ lin test                     # Run unit tests
     ├── my_pkg.lin           # Library source
     └── my_pkg_test.lin      # Unit tests (@file:When(BuildTarget.IS_TEST))
 ```
+
+CI runs `lin fmt --check`, `lin check --deny-warnings`, and `lin test` on Ubuntu and Windows with Lin `0.20.0`. Automatic CI omits `macos-latest` to avoid GitHub-hosted ARM64 queue cancellations; verify macOS locally on Apple Silicon before publishing. FFI or Apple-specific packages can add an optional `workflow_dispatch` macOS job.
 
 ### Publishing to the Lin Package Index
 
@@ -77,7 +79,7 @@ lin test                     # 运行单元测试
 
 ```text
 .
-├── .github/workflows/ci.yml # CI：安装最新 Lin 并执行 fmt / check / test
+├── .github/workflows/ci.yml # CI：Lin 0.20.0，Ubuntu & Windows 上执行 fmt / check / test
 ├── .gitattributes           # 统一强制 LF 换行
 ├── .gitignore               # 忽略 .lin/ 与构建产物
 ├── LICENSE                  # Apache-2.0 许可证
@@ -87,6 +89,8 @@ lin test                     # 运行单元测试
     ├── my_pkg.lin           # 库模块源码
     └── my_pkg_test.lin      # 单元测试（@file:When(BuildTarget.IS_TEST)）
 ```
+
+CI 使用 Lin `0.20.0` 在 Ubuntu 与 Windows 上执行 `lin fmt --check`、`lin check --deny-warnings` 与 `lin test`。自动 CI 不包含 `macos-latest`，以避免 GitHub 托管 ARM64 runner 队列取消；macOS 请在发布前于本地 Apple Silicon 上验证。FFI 或 Apple 专用包可按需添加 `workflow_dispatch` 手动触发的 macOS job。
 
 ### 发布到 Lin 包索引
 

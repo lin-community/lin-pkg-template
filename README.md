@@ -20,17 +20,17 @@ Official GitHub template repository for creating and publishing a [Lin](https://
 3. Run local checks:
 
 ```bash
-lin fmt -w                   # Format Lin source files
-lin fmt --check              # Verify formatting
-lin check --deny-warnings    # Type-check with warnings treated as errors
-lin test                     # Run unit tests
+lin fmt -w .                 # Format Lin source files
+lin fmt --check .            # Verify formatting
+lin check --deny-warnings .  # Type-check with warnings treated as errors
+lin test --no-cache -v .     # Run unit tests
 ```
 
 ### Repository Layout
 
 ```text
 .
-├── .github/workflows/ci.yml # CI: Lin 0.20.0, fmt/check/test on Ubuntu & Windows
+├── .github/workflows/ci.yml # CI: Lin 0.21.0, fmt/check/test/--race on Ubuntu & Windows
 ├── .gitattributes           # Enforce LF line endings
 ├── .gitignore               # Ignore .lin/ and build artifacts
 ├── LICENSE                  # Apache-2.0
@@ -41,11 +41,11 @@ lin test                     # Run unit tests
     └── my_pkg_test.lin      # Unit tests (@file:When(BuildTarget.IS_TEST))
 ```
 
-CI runs `lin fmt --check`, `lin check --deny-warnings`, and `lin test` on Ubuntu and Windows with Lin `0.20.0`. Automatic CI omits `macos-latest` to avoid GitHub-hosted ARM64 queue cancellations; verify macOS locally on Apple Silicon before publishing. FFI or Apple-specific packages can add an optional `workflow_dispatch` macOS job.
+CI runs `lin fmt --check .`, `lin check --deny-warnings .`, `lin test --no-cache -v .` (and `--race` on Linux) on Ubuntu and Windows with Lin `0.21.0`. Automatic CI omits `macos-latest` to avoid GitHub-hosted ARM64 queue cancellations; verify macOS locally on Apple Silicon before publishing. FFI or Apple-specific packages can add an optional `workflow_dispatch` macOS job.
 
 ### Publishing to the Lin Package Index
 
-1. Ensure `lin fmt --check`, `lin check --deny-warnings`, and `lin test` all pass.
+1. Ensure `lin fmt --check .`, `lin check --deny-warnings .`, and `lin test --no-cache -v .` all pass.
 2. Run a dry run first:
    ```bash
    lin publish --dry-run
@@ -69,17 +69,17 @@ CI runs `lin fmt --check`, `lin check --deny-warnings`, and `lin test` on Ubuntu
 3. 本地格式化、检查与测试：
 
 ```bash
-lin fmt -w                   # 格式化 Lin 源码
-lin fmt --check              # 检查代码格式
-lin check --deny-warnings    # 类型检查并将警告视为错误
-lin test                     # 运行单元测试
+lin fmt -w .                 # 格式化 Lin 源码
+lin fmt --check .            # 检查代码格式
+lin check --deny-warnings .  # 类型检查并将警告视为错误
+lin test --no-cache -v .     # 运行单元测试
 ```
 
 ### 目录结构
 
 ```text
 .
-├── .github/workflows/ci.yml # CI：Lin 0.20.0，Ubuntu & Windows 上执行 fmt / check / test
+├── .github/workflows/ci.yml # CI：Lin 0.21.0，Ubuntu & Windows 上执行 fmt / check / test / --race
 ├── .gitattributes           # 统一强制 LF 换行
 ├── .gitignore               # 忽略 .lin/ 与构建产物
 ├── LICENSE                  # Apache-2.0 许可证
@@ -90,11 +90,11 @@ lin test                     # 运行单元测试
     └── my_pkg_test.lin      # 单元测试（@file:When(BuildTarget.IS_TEST)）
 ```
 
-CI 使用 Lin `0.20.0` 在 Ubuntu 与 Windows 上执行 `lin fmt --check`、`lin check --deny-warnings` 与 `lin test`。自动 CI 不包含 `macos-latest`，以避免 GitHub 托管 ARM64 runner 队列取消；macOS 请在发布前于本地 Apple Silicon 上验证。FFI 或 Apple 专用包可按需添加 `workflow_dispatch` 手动触发的 macOS job。
+CI 使用 Lin `0.21.0` 在 Ubuntu 与 Windows 上执行 `lin fmt --check .`、`lin check --deny-warnings .` 与 `lin test --no-cache -v .`（Linux 额外执行 `--race`）。自动 CI 不包含 `macos-latest`，以避免 GitHub 托管 ARM64 runner 队列取消；macOS 请在发布前于本地 Apple Silicon 上验证。FFI 或 Apple 专用包可按需添加 `workflow_dispatch` 手动触发的 macOS job。
 
 ### 发布到 Lin 包索引
 
-1. 确保 `lin fmt --check`、`lin check --deny-warnings` 与 `lin test` 全部通过。
+1. 确保 `lin fmt --check .`、`lin check --deny-warnings .` 与 `lin test --no-cache -v .` 全部通过。
 2. 先执行预检查：
    ```bash
    lin publish --dry-run
